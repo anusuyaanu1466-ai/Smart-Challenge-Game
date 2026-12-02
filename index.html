@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Smart Challenge Game</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <!-- ========================= -->
+    <!-- WELCOME SCREEN -->
+    <!-- ========================= -->
+
+    <div id="welcome" class="container">
+
+        <h1>🧠 Smart Challenge Game</h1>
+
+        <p>Test your Math, Logic and Memory skills!</p>
+
+        <input
+            type="text"
+            id="playerName"
+            placeholder="Enter your name"
+        >
+
+        <br><br>
+
+        <button onclick="startGame()">
+            🚀 Start Game
+        </button>
+
+    </div>
+
+
+    <!-- ========================= -->
+    <!-- GAME AREA -->
+    <!-- ========================= -->
+
+    <div id="gameArea" class="container" style="display:none;">
+
+        <h2>🎮 Smart Challenge</h2>
+
+        <p>
+            Player:
+            <strong id="currentPlayer">Player</strong>
+        </p>
+
+        <p>
+            Score:
+            <strong id="score">0</strong> / 9
+        </p>
+
+
+        <!-- ========================= -->
+        <!-- LEVEL 1 - MATH -->
+        <!-- ========================= -->
+
+        <div id="level1" class="levelBox">
+
+            <h2>🧮 Level 1 - Math Challenge</h2>
+
+            <p id="question">
+                Question 1 / 5
+            </p>
+
+            <input
+                type="number"
+                id="answer"
+                placeholder="Enter your answer"
+            >
+
+            <br><br>
+
+            <button onclick="checkAnswer()">
+                Submit Answer
+            </button>
+
+            <p id="result"></p>
+
+        </div>
+
+
+        <!-- ========================= -->
+        <!-- LEVEL 2 - LOGIC -->
+        <!-- ========================= -->
+
+        <div
+            id="level2"
+            class="levelBox"
+            style="display:none;"
+        >
+
+            <h2>🧠 Level 2 - Logic Challenge</h2>
+
+            <p id="logicQuestion">
+                Question 1 / 3
+            </p>
+
+            <input
+                type="number"
+                id="logicAnswer"
+                placeholder="Enter your answer"
+            >
+
+            <br><br>
+
+            <button onclick="checkLogicAnswer()">
+                Submit Answer
+            </button>
+
+            <p id="logicResult"></p>
+
+        </div>
+
+
+        <!-- ========================= -->
+        <!-- LEVEL 2 BUTTON -->
+        <!-- ========================= -->
+
+        <button
+            id="level2Button"
+            onclick="startLevel2()"
+            style="display:none;"
+        >
+            🧠 Start Level 2
+        </button>
+
+
+        <!-- ========================= -->
+        <!-- LEVEL 3 - MEMORY -->
+        <!-- ========================= -->
+
+        <div
+            id="level3"
+            class="levelBox"
+            style="display:none;"
+        >
+
+            <h2>🎨 Level 3 - Color Memory</h2>
+
+            <p id="colorMessage">
+                Remember the color sequence!
+            </p>
+
+
+            <div class="colorContainer">
+
+                <button
+                    class="colorButton red"
+                    onclick="selectColor('red')"
+                >
+                    Red
+                </button>
+
+                <button
+                    class="colorButton blue"
+                    onclick="selectColor('blue')"
+                >
+                    Blue
+                </button>
+
+                <button
+                    class="colorButton green"
+                    onclick="selectColor('green')"
+                >
+                    Green
+                </button>
+
+                <button
+                    class="colorButton yellow"
+                    onclick="selectColor('yellow')"
+                >
+                    Yellow
+                </button>
+
+            </div>
+
+            <p id="colorResult"></p>
+
+        </div>
+
+    </div>
+
+
+    <!-- ========================= -->
+    <!-- FINAL RESULT -->
+    <!-- ========================= -->
+
+    <div
+        id="finalResult"
+        class="container"
+        style="display:none;"
+    >
+
+        <h1>🏆 Game Completed!</h1>
+
+
+        <p>
+            Player:
+            <strong id="finalPlayer"></strong>
+        </p>
+
+
+        <h2>
+            Final Score:
+            <strong id="finalScore">0 / 9</strong>
+        </h2>
+
+
+        <p>
+            ✅ Correct Answers:
+            <strong id="correctAnswers">0</strong>
+        </p>
+
+
+        <p>
+            ❌ Wrong Answers:
+            <strong id="wrongAnswers">0</strong>
+        </p>
+
+
+        <p>
+            🎯 Accuracy:
+            <strong id="accuracy">0%</strong>
+        </p>
+
+
+        <p>
+            ⭐ Performance:
+            <strong id="performance"></strong>
+        </p>
+
+
+        <p>
+            🤖 AI Recommendation:
+            <strong id="recommendation"></strong>
+        </p>
+
+
+        <!-- ========================= -->
+        <!-- ANALYTICS -->
+        <!-- ========================= -->
+
+        <div class="analyticsBox">
+
+            <h2>📊 Performance Analytics</h2>
+
+
+            <p>Score Progress</p>
+
+            <div class="progressBar">
+
+                <div
+                    id="scoreProgress"
+                    class="progress"
+                    style="width:0%;"
+                ></div>
+
+            </div>
+
+            <p id="scorePercent">0%</p>
+
+
+            <p>Accuracy Progress</p>
+
+            <div class="progressBar">
+
+                <div
+                    id="accuracyProgress"
+                    class="progress"
+                    style="width:0%;"
+                ></div>
+
+            </div>
+
+            <p id="accuracyPercent">0%</p>
+
+
+            <p>
+                Difficulty:
+                <strong id="difficultyBox">
+                    Random Questions
+                </strong>
+            </p>
+
+        </div>
+
+
+        <!-- ========================= -->
+        <!-- LEVEL-WISE SCORE -->
+        <!-- ========================= -->
+
+        <div class="levelScoreBox">
+
+            <h3>📊 Level-wise Score</h3>
+
+            <p>
+                🧮 Math:
+                <strong id="mathScoreDisplay">
+                    0 / 5
+                </strong>
+            </p>
+
+            <p>
+                🧠 Logic:
+                <strong id="logicScoreDisplay">
+                    0 / 3
+                </strong>
+            </p>
+
+            <p>
+                🎨 Memory:
+                <strong id="memoryScoreDisplay">
+                    0 / 1
+                </strong>
+            </p>
+
+        </div>
+
+
+        <!-- ========================= -->
+        <!-- LEADERBOARD -->
+        <!-- ========================= -->
+
+        <div class="leaderboardBox">
+
+            <h2>🏆 Leaderboard</h2>
+
+            <div id="leaderboard"></div>
+
+        </div>
+
+
+        <br>
+
+        <button onclick="playAgain()">
+            🔄 Play Again
+        </button>
+
+    </div>
+
+
+    <!-- ========================= -->
+    <!-- JAVASCRIPT -->
+    <!-- IMPORTANT -->
+    <!-- ========================= -->
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
